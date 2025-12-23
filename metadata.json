@@ -1,0 +1,7 @@
+{
+  "name": "DealDay FMCG Shopping",
+  "description": "A modern FMCG deal-hunting and ordering platform for the Vietnamese market with flash sales, smart filtering, and multi-store cart management.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
