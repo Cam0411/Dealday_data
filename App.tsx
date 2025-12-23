@@ -144,24 +144,27 @@ const MainLayout: React.FC = () => {
       <Toast />
       {!loading && (
         <>
-          {/* Header Cố định hoàn toàn */}
+          {/* Header FIXED */}
           {showHeader && (
-            <div className="flex-none z-50">
+            <div className="fixed top-0 w-full max-w-md z-50">
               <Header />
             </div>
           )}
           
-          {/* Main Content Cuộn được */}
+          {/* Main Content với Padding để không bị che */}
           <main 
             ref={scrollContainerRef}
-            className="flex-1 overflow-y-auto no-scrollbar scroll-smooth relative"
+            className={`h-full overflow-y-auto no-scrollbar scroll-smooth 
+              ${showHeader ? 'pt-[150px]' : ''} 
+              ${showBottomNav ? 'pb-[90px]' : ''}
+            `}
           >
             {renderPage()}
           </main>
           
-          {/* Bottom Nav Cố định hoàn toàn */}
+          {/* Bottom Nav FIXED */}
           {showBottomNav && (
-            <div className="flex-none z-50">
+            <div className="fixed bottom-0 w-full max-w-md z-50 bg-white">
               <BottomNav />
             </div>
           )}
