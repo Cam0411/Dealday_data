@@ -21,7 +21,6 @@ export const Header: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-           {/* Giỏ hàng nổi bật trên Header cố định */}
            <button 
              onClick={() => setCurrentPage('shopping')}
              className="relative p-2.5 bg-gray-50 dark:bg-gray-700 rounded-2xl text-gray-800 dark:text-white border border-gray-100 dark:border-gray-600 shadow-sm active:scale-90 transition-all"
@@ -62,17 +61,16 @@ export const BottomNav: React.FC = () => {
   const { currentPage, setCurrentPage, cart } = useApp();
   
   const tabs = [
-
+    { id: 'home', icon: Home, label: 'Deal hot' },
     { id: 'products', icon: LayoutGrid, label: 'Kệ hàng' },
     { id: 'community', icon: Users, label: 'Họp chợ' },
-        { id: 'home', icon: Home, label: 'Trang Chủ' },
-    { id: 'shopping', icon: ShoppingBasket, label: 'Đi Chợ' },
+    { id: 'shopping', icon: ShoppingBasket, label: 'Giỏ hàng' },
     { id: 'profile', icon: User, label: 'Tôi' },
   ];
 
   return (
-    <div className="px-4 pb-6 bg-white/95 dark:bg-gray-800/95 border-t border-gray-100 dark:border-gray-700">
-      <nav className="max-w-md mx-auto flex justify-around items-center py-3 px-1">
+    <div className="bg-white/95 dark:bg-gray-800/95 border-t border-gray-100 dark:border-gray-700 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+      <nav className="max-w-md mx-auto flex justify-around items-center">
         {tabs.map(tab => (
           <button 
             key={tab.id}
